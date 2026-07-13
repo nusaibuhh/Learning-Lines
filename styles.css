@@ -1,0 +1,223 @@
+/* ============================================================
+   AI/ML LEARNING LINES — design tokens
+   Metaphor: a transit map. Topics are lines, resources/roadmap
+   steps are stations. Pick a line, ride the stops.
+   ============================================================ */
+
+:root{
+  --ink:        #12161f;
+  --ink-2:      #191f2a;
+  --ink-3:      #1f2632;
+  --grid:       #2a3140;
+  --text:       #e9e7de;
+  --text-dim:   #93a0b4;
+  --paper:      #f2eee2;
+
+  --ml:     #e8a33d; /* Machine Learning line */
+  --dl:     #4fb0a6; /* Deep Learning line */
+  --agents: #9482d4; /* AI Agents line */
+  --nlp:    #d17b83; /* NLP line */
+  --genai:  #7fb2e0; /* Gen AI line */
+  --safe:   #b9c98a; /* resilient-careers accent */
+
+  --radius: 3px;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a{ color: inherit; }
+h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: -0.01em; }
+p{ margin: 0; }
+.mono{ font-family: var(--font-mono); }
+
+::selection{ background: var(--ml); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- layout shell ---------- */
+.wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+section{ padding: 96px 0; border-bottom: 1px solid var(--grid); }
+section:last-of-type{ border-bottom: none; }
+
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.eyebrow::before{
+  content: "";
+  width: 22px; height: 1px;
+  background: var(--text-dim);
+}
+
+.section-head{ max-width: 620px; margin-bottom: 56px; }
+.section-head h2{ font-size: clamp(28px, 4vw, 38px); margin-bottom: 14px; }
+.section-head p{ color: var(--text-dim); font-size: 16px; }
+
+/* ---------- nav ---------- */
+header.site{
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(18,22,31,0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--grid);
+}
+.nav{
+  max-width: 1080px; margin: 0 auto; padding: 0 28px;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+}
+.brand{ display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+.brand-dot{ width: 12px; height: 12px; border-radius: 50%; background: var(--ml); box-shadow: 5px 0 0 var(--dl), 10px 0 0 var(--agents), 15px 0 0 var(--nlp); margin-right: 12px; }
+.nav-links{ display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+.nav-links a{
+  text-decoration: none; font-family: var(--font-mono); font-size: 13px; color: var(--text-dim);
+  transition: color .15s ease;
+}
+.nav-links a:hover, .nav-links a:focus-visible{ color: var(--text); }
+.nav-links a:focus-visible{ outline: 2px solid var(--ml); outline-offset: 4px; }
+
+/* ---------- hero ---------- */
+.hero{ padding-top: 76px; padding-bottom: 60px; border-bottom: 1px solid var(--grid); }
+.hero-grid{ display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.hero h1{
+  font-size: clamp(38px, 5.4vw, 60px);
+  line-height: 1.04;
+}
+.hero h1 span{ display: block; }
+.hero h1 .line-ml{ color: var(--ml); }
+.hero p.lede{ margin-top: 22px; font-size: 17px; color: var(--text-dim); max-width: 46ch; }
+.hero-note{
+  margin-top: 30px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-dim);
+  border-left: 2px solid var(--grid); padding-left: 14px;
+}
+.map-svg{ width: 100%; height: auto; }
+
+/* ---------- career line diagrams ---------- */
+.line-block{ margin-bottom: 64px; }
+.line-block:last-child{ margin-bottom: 0; }
+.line-head{ display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
+.line-head h3{ font-size: 22px; }
+.line-head .tag{
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--ink);
+  background: var(--line-color, var(--ml));
+  padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em;
+}
+.line-head .role-desc{ font-size: 13.5px; color: var(--text-dim); flex-basis: 100%; }
+
+.line-track{
+  position: relative;
+  padding-left: 28px;
+  border-left: 3px solid var(--line-color, var(--ml));
+}
+.stop{ position: relative; padding: 0 0 30px 22px; }
+.stop:last-child{ padding-bottom: 0; }
+.stop::before{
+  content: "";
+  position: absolute; left: -34px; top: 3px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--line-color, var(--ml));
+}
+.stop h4{ font-family: var(--font-display); font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.stop p{ font-size: 14.5px; color: var(--text-dim); margin-bottom: 10px; }
+.stop-links{ display: flex; flex-wrap: wrap; gap: 8px; }
+.stop-links a{
+  font-family: var(--font-mono); font-size: 12px; text-decoration: none;
+  color: var(--text); background: var(--ink-3); border: 1px solid var(--grid);
+  padding: 5px 10px; border-radius: var(--radius);
+  transition: border-color .15s ease, color .15s ease;
+}
+.stop-links a:hover, .stop-links a:focus-visible{ border-color: var(--line-color, var(--ml)); color: var(--line-color, var(--ml)); }
+.stop-links a:focus-visible{ outline: 2px solid var(--line-color, var(--ml)); outline-offset: 2px; }
+.stop-links a::after{ content: " ↗"; opacity: .55; }
+
+/* ---------- resource stations (cards) ---------- */
+.station-groups{ display: flex; flex-direction: column; gap: 56px; }
+.station-group-head{ display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.station-group-head .dot{ width: 11px; height: 11px; border-radius: 50%; background: var(--line-color, var(--ml)); flex-shrink: 0; }
+.station-group-head h3{ font-size: 20px; }
+
+.card-grid{
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px;
+}
+.card{
+  background: var(--ink-2);
+  border: 1px solid var(--grid);
+  border-top: 3px solid var(--line-color, var(--ml));
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+  text-decoration: none;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.card:hover, .card:focus-visible{ transform: translateY(-2px); border-color: var(--line-color, var(--ml)); }
+.card:focus-visible{ outline: 2px solid var(--line-color, var(--ml)); outline-offset: 2px; }
+.card .kind{ font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--line-color, var(--ml)); }
+.card .title{ font-family: var(--font-display); font-size: 15.5px; font-weight: 600; color: var(--text); }
+.card .desc{ font-size: 13px; color: var(--text-dim); }
+
+/* ---------- resilient careers (platform board) ---------- */
+.board{
+  border: 1px solid var(--grid);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.board-row{
+  display: grid; grid-template-columns: 1fr 2.2fr;
+  border-bottom: 1px solid var(--grid);
+}
+.board-row:last-child{ border-bottom: none; }
+.board-row .role{
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--safe);
+  background: var(--ink-2);
+  display: flex; align-items: center;
+}
+.board-row .why{
+  padding: 18px 20px;
+  font-size: 14.5px;
+  color: var(--text-dim);
+}
+.caveat{
+  margin-top: 22px; font-size: 13.5px; color: var(--text-dim);
+  border-left: 2px solid var(--safe); padding-left: 14px;
+}
+
+/* ---------- footer ---------- */
+footer{
+  padding: 48px 0 60px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 800px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  section{ padding: 64px 0; }
+  .board-row{ grid-template-columns: 1fr; }
+  .nav-links{ display: none; }
+}
